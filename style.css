@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  min-height: 100vh;
+  font-family: "Montserrat", sans-serif; /* Cambiado a Montserrat */
+  color: #222;
+  position: relative; /* Para contener el pseudo-elemento */
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed; /* fijo en pantalla */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to bottom, #00000095,#4540404b,#ffffffa3); /* degradado suave */
+  z-index: -1; /* detrás de todo */
+}
+
+/* Aquí tu CSS intacto */
+
+section {
+  background: transparent;
+}
+
+.foto{
+  display: flex; /* para hacer que todo esta a la para y en la misma linea*/
+}
+
+.foto h1{
+  font-size: 43px;
+  margin-top: 200px; /*subir o bajar los elementos */
+  font-weight: normal;
+   font-weight: 600; /* un poco más fuerte */
+  font-family: "Open Sans", sans-serif; /* SOLO aquí */
+}
+
+.foto img {
+  width: 270px;
+  height: 300px;
+  border-radius: 50%; /*suabisar los vordes osea hacerlos mas redondos */
+  margin-right: 50px;
+  margin-top: 50px;
+  object-fit: cover; /* para que la imagen no se deforme */
+  border: 4px solid #333; /* borde negro, es far borde practicamente */ 
+}
+
+a:hover {
+  color:#00000095;
+  transform: scale(1.05);
+  box-shadow: 0 5px 5px #00000095(255, 63, 33);
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.redes-sociales{
+  display: flex;
+  align-items: center ;
+  gap: 10px; /* sirve para dar espacios entre elementos */
+  justify-content: flex-end;
+  margin-top: -300px;
+  margin-right: 50px;
+}
+
+.redes-sociales .instagram{
+
+border: 3px solid rgba(0, 0, 0, 0.278); /* Blanco translúcido */
+border-radius: 29%;
+height: 34px;
+
+}
+
+.redes-sociales .whatsapp{
+border: 3px solid rgba(0, 0, 0, 0.278); /* Blanco translúcido */
+border-radius: 50%;
+height: 35px;
+
+}
+.redes-sociales .github{
+
+border: 3px solid rgba(0, 0, 0, 0.278); /* Blanco translúcido */
+border-radius: 25%;
+height: 35px;
+
+}
+.redes-sociales .gmail{
+
+border: 3px solid rgba(0, 0, 0, 0.278); /* Blanco translúcido */
+border-radius: 30%;
+height: 35px;
+}
+
+
+.cv {
+  justify-content: right;
+  display: flex;
+  margin-right: 50px;
+}
+
+.cv button{
+
+border-radius: 8px;
+padding: 5px 5px; /* Aumenta el tamaño interior */ 
+cursor: pointer; 
+margin-top: 10px;
+font-size: 15px;
+color: green;
+}
+
+.sobre-mi h2{
+  display: flex;
+  font-size: 20px;
+  font-weight: normal;
+  margin-top:300px;
+  text-align: left;
+  margin-left: 50px;
+  margin-right: 50PX;
+  
+}
+
+.sobre-mi .linea1{
+  margin-top: -280px;
+}
+
+.sobre-mi .linea2{
+  margin-top: -270px;
+}
+
+.sobre-mi .linea3{
+  margin-top: -260px;
+}
+
+.footer {
+display: flex;
+text-align: center;
+margin-left: 3%;
+margin-top: 3%;
+
+}
+
+/* --- Animación infinita para los iconos --- */
+		footer {
+			overflow: hidden; /* evita scroll horizontal */
+		}
+		.tecnologias {
+			display: flex;
+			gap: 80px; /* espacio entre iconos */
+			width: max-content;
+			animation: mover 20s linear infinite; /* loop infinito */
+		}
+		.tecnologias img {
+      margin-top: 5%;
+			width: 100px;
+			height: auto;
+			transition: transform 0.3s;
+		}
+		.tecnologias img:hover {
+			transform: scale(1.2); /* agranda al pasar el mouse */
+		}
+		@keyframes mover {
+			0%   { transform: translateX(0); }
+			100% { transform: translateX(-50%); } /* recorre mitad porque duplicamos */
+		}
